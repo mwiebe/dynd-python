@@ -87,7 +87,7 @@ cdef extern from "numpy_type_interop.hpp" namespace "pydynd":
     bint is_numpy_dtype(PyObject*)
 
 cdef extern from "type_deduction.hpp" namespace 'pydynd':
-    void register_nd_array_type_deduction(PyTypeObject *array_type, _type (*get_type)(PyObject *))
+    void register_nd_array_type_deduction(PyTypeObject *array_type, _type (*get_type)(PyObject *) noexcept)
     _type xtype_for_prefix(object) except +translate_exception
 
 cdef extern from 'init.hpp' namespace 'pydynd':
@@ -133,7 +133,7 @@ type_ids['CALLABLE'] = callable_id
 cdef object _numpy_dtype_from__type(const _type &tp):
     return <object> numpy_dtype_from__type(tp)
 
-cdef void _register_nd_array_type_deduction(PyTypeObject *array_type, _type (*get_type)(PyObject *)):
+cdef void _register_nd_array_type_deduction(PyTypeObject *array_type, _type (*get_type)(PyObject *) noexcept):
     register_nd_array_type_deduction(array_type, get_type)
 
 cdef class type(object):
@@ -394,15 +394,15 @@ cdef _type cpp_type_from_typeobject(object o) except *:
         return make_type[_type]()
     if o is _builtin_bool:
         return make_type[cpp_bool]()
-    elif o is int or o is long:
-        # Once we support arbitrary precision integers,
-        # Python longs should map to those instead.
+    elif o is int:
+        # Python 3: int handles all integer values (no separate long type)
         return make_type[int32_t]()
     elif o is float:
         return make_type[double]()
     elif o is complex:
         return make_type[dynd_complex[double]]()
-    elif o is str or o is unicode:
+    elif o is str:
+        # Python 3: str is always unicode (no separate unicode type)
         return make_type[string_type]()
     elif o is _builtin_bytes:
         return make_type[bytes_type]()

@@ -13,7 +13,7 @@ assign_init()
 
 from cython.operator import preincrement
 
-cdef void update(registry_entry *parent_entry, const char *name, registry_entry *entry) with gil:
+cdef void update(registry_entry *parent_entry, const char *name, registry_entry *entry) noexcept with gil:
     if (entry.is_namespace()):
         try:
             new_mod = sys.modules[entry.path()]

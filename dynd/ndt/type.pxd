@@ -15,4 +15,4 @@ cdef object as_numba_type(_type)
 cdef _type from_numba_type(object)
 cdef api _type cpp_type_for(object) except *
 
-cdef void _register_nd_array_type_deduction(PyTypeObject *array_type, _type (*get_type)(PyObject *))
+cdef void _register_nd_array_type_deduction(PyTypeObject *array_type, _type (*get_type)(PyObject *) noexcept)

@@ -117,7 +117,12 @@ dynd::nd::array pydynd::array_from_numpy_array(PyArrayObject *obj, uint32_t acce
     // Get a shared pointer that tracks buffer ownership
     PyObject *base = PyArray_BASE(obj);
     dynd::nd::memory_block memblock;
+    // NPY_ARRAY_UPDATEIFCOPY was deprecated and removed in newer NumPy versions
+    #ifdef NPY_ARRAY_UPDATEIFCOPY
     if (base == NULL || (PyArray_FLAGS(obj) & NPY_ARRAY_UPDATEIFCOPY) != 0) {
+    #else
+    if (base == NULL || (PyArray_FLAGS(obj) & NPY_ARRAY_WRITEBACKIFCOPY) != 0) {
+    #endif
       Py_INCREF(obj);
       memblock = dynd::nd::make_memory_block<dynd::nd::external_memory_block>(obj, py_decref_function);
     }

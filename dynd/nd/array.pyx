@@ -592,7 +592,7 @@ cdef array dynd_nd_array_from_cpp(_array a):
     arr.v = a
     return arr
 
-cdef _type _type_from_pyarr_wrapper(PyObject *a) nogil:
+cdef _type _type_from_pyarr_wrapper(PyObject *a) noexcept nogil:
     return dynd_nd_array_to_cpp_unsafe(<array>a).get_type()
 
 _register_nd_array_type_deduction(<PyTypeObject*>array, &_type_from_pyarr_wrapper)
@@ -809,7 +809,7 @@ def zeros(*args):
     if largs  == 1:
         # Only the full type is provided
         tp = args[0]
-        if _builtin_type(tp) in [int, long]:
+        if _builtin_type(tp) in [int]:
             raise ValueError('Data type must be explicitly specified. '
                              'It cannot be provided as an integer.')
         ret = cpp_empty(as_cpp_type(tp))
@@ -821,11 +821,11 @@ def zeros(*args):
     if largs == 2:
         # The shape is a provided as a tuple (or single integer)
         tp = args[1]
-        if _builtin_type(tp) in [int, long]:
+        if _builtin_type(tp) in [int]:
             raise ValueError('Data type must be explicitly specified. '
                              'It cannot be provided as an integer.')
         py_shape = args[0]
-        if _builtin_type(py_shape) in [int, long]:
+        if _builtin_type(py_shape) in [int]:
             py_shape = (py_shape,)
         shape = py_shape
         # TODO: C++ interface should be using size_t instead of ssize_t
@@ -836,7 +836,7 @@ def zeros(*args):
         # The shape is expanded out in the arguments
         tp = args[-1]
         shape = args[:-1]
-        if _builtin_type(tp) in [int, long]:
+        if _builtin_type(tp) in [int]:
             raise ValueError('Data type must be explicitly specified. '
                              'It cannot be provided as an integer.')
         ret = dtyped_zeros(shape.size(), shape.data(), as_cpp_type(tp))
@@ -868,7 +868,7 @@ def ones(*args, **kwargs):
     if largs  == 1:
         # Only the full type is provided
         tp = args[0]
-        if _builtin_type(tp) in [int, long]:
+        if _builtin_type(tp) in [int]:
             raise ValueError('Data type must be explicitly specified. '
                              'It cannot be provided as an integer.')
         ret = cpp_empty(as_cpp_type(tp))
@@ -880,11 +880,11 @@ def ones(*args, **kwargs):
     if largs == 2:
         # The shape is a provided as a tuple (or single integer)
         tp = args[1]
-        if _builtin_type(tp) in [int, long]:
+        if _builtin_type(tp) in [int]:
             raise ValueError('Data type must be explicitly specified. '
                              'It cannot be provided as an integer.')
         py_shape = args[0]
-        if _builtin_type(py_shape) in [int, long]:
+        if _builtin_type(py_shape) in [int]:
             py_shape = (py_shape,)
         shape = py_shape
         # TODO: C++ interface should be using size_t instead of ssize_t
@@ -895,7 +895,7 @@ def ones(*args, **kwargs):
         # The shape is expanded out in the arguments
         tp = args[-1]
         shape = args[:-1]
-        if _builtin_type(tp) in [int, long]:
+        if _builtin_type(tp) in [int]:
             raise ValueError('Data type must be explicitly specified. '
                              'It cannot be provided as an integer.')
         ret = dtyped_ones(shape.size(), shape.data(), as_cpp_type(tp))
@@ -934,7 +934,7 @@ def empty(*args, **kwargs):
     if largs  == 1:
         # Only the full type is provided
         tp = args[0]
-        if _builtin_type(tp) in [int, long]:
+        if _builtin_type(tp) in [int]:
             raise ValueError('Data type must be explicitly specified. '
                              'It cannot be provided as an integer.')
         ret = cpp_empty(as_cpp_type(tp))
@@ -945,11 +945,11 @@ def empty(*args, **kwargs):
     if largs == 2:
         # The shape is a provided as a tuple (or single integer)
         tp = args[1]
-        if _builtin_type(tp) in [int, long]:
+        if _builtin_type(tp) in [int]:
             raise ValueError('Data type must be explicitly specified. '
                              'It cannot be provided as an integer.')
         py_shape = args[0]
-        if _builtin_type(py_shape) in [int, long]:
+        if _builtin_type(py_shape) in [int]:
             py_shape = (py_shape,)
         shape = py_shape
         # TODO: C++ interface should be using size_t instead of ssize_t
@@ -960,7 +960,7 @@ def empty(*args, **kwargs):
         # The shape is expanded out in the arguments
         tp = args[-1]
         shape = args[:-1]
-        if _builtin_type(tp) in [int, long]:
+        if _builtin_type(tp) in [int]:
             raise ValueError('Data type must be explicitly specified. '
                              'It cannot be provided as an integer.')
         ret = dtyped_empty(shape.size(), shape.data(), as_cpp_type(tp))

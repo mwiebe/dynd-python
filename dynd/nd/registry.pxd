@@ -5,4 +5,4 @@ from libcpp.string cimport string
 from ..cpp.callable cimport callable
 from ..cpp.registry cimport registered, registry_entry
 
-cdef extern void propagate(registry_entry *entry)
+cdef void propagate(registry_entry *entry)
